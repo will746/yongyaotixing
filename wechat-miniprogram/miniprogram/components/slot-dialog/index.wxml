@@ -1,0 +1,73 @@
+<view wx:if="{{draft}}" class="shade">
+  <view class="dialog" aria-hidden="{{customOpen}}">
+    <view class="between header">
+      <view>
+        <view class="title">{{editing ? '编辑' : '添加'}}服药时间</view>
+        <view class="preview"><image src="{{icon}}" mode="aspectFit"/>{{preview}}</view>
+      </view>
+      <view class="close" aria-label="关闭" aria-role="button" bindtap="close"><view></view></view>
+    </view>
+    <scroll-view scroll-y class="body {{draft.earlyReminderEnabled ? '' : 'compact'}}" enhanced show-scrollbar="{{false}}">
+      <view class="fields">
+        <view class="wheel-wrap">
+          <view class="focus-band"></view>
+          <picker-view class="wheel" value="{{[draft.hour, draft.minute]}}" indicator-style="height:84rpx;border:none" indicator-class="indicator" bindchange="time" bindpickstart="beginRoll" bindpickend="endRoll">
+            <picker-view-column>
+              <view class="num {{index === draft.hour ? 'chosen' : ''}}" wx:for="{{hours}}" wx:key="*this">{{item}} 时</view>
+            </picker-view-column>
+            <picker-view-column>
+              <view class="num {{index === draft.minute ? 'chosen' : ''}}" wx:for="{{minutes}}" wx:key="*this">{{item}} 分</view>
+            </picker-view-column>
+          </picker-view>
+          <text class="colon">:</text>
+        </view>
+        <view class="between name-card">
+          <text>提醒名称</text>
+          <input class="label-input" value="{{draft.label}}" maxlength="4" placeholder="默认「{{autoLabel}}」" bindinput="rename" cursor-spacing="30" confirm-type="done"/>
+          <text class="limit">{{draft.label.length}}/4</text>
+        </view>
+        <view class="settings">
+          <view class="section-title">提醒方式</view>
+          <view class="row">
+            <view wx:for="{{modes}}" wx:key="key" class="option {{draft.reminderType === item.key ? 'on' : ''}}" data-mode="{{item.key}}" bindtap="mode" aria-role="button" aria-label="{{item.title}}{{draft.reminderType === item.key ? ' 已选中' : ''}}">
+              {{item.title}}<view class="hint">{{item.hint}}</view>
+            </view>
+          </view>
+          <view class="between early">
+            <view>提前提醒<view class="start" wx:if="{{draft.earlyReminderEnabled}}">{{leadText}}前 · {{start}} 开始</view></view>
+            <switch class="early-switch" checked="{{draft.earlyReminderEnabled}}" color="#1677FF" bindchange="early" aria-label="提前提醒"/>
+          </view>
+          <view wx:if="{{draft.earlyReminderEnabled}}" class="row choices">
+            <view wx:for="{{options}}" wx:key="*this" class="lead {{draft.earlyReminderMinutes === item ? 'on' : ''}}" data-value="{{item}}" bindtap="lead" aria-role="button">{{item === 60 ? '1 小时' : item + ' 分钟'}}</view>
+            <view class="lead {{draft.earlyReminderMinutes !== 15 && draft.earlyReminderMinutes !== 30 && draft.earlyReminderMinutes !== 60 ? 'on' : ''}}" bindtap="openCustom" aria-role="button">自定义</view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="footer">
+      <view wx:if="{{warning}}" class="warning" aria-role="alert">{{warning}}</view>
+      <view class="row actions">
+        <button class="action remove" wx:if="{{editing}}" bindtap="remove" disabled="{{busy}}">删除</button>
+        <button class="action save" bindtap="save" loading="{{busy}}" disabled="{{busy || rolling}}">{{editing ? '保存' : '添加'}}</button>
+      </view>
+    </view>
+  </view>
+  <view class="shade custom-shade" wx:if="{{customOpen}}">
+    <view class="custom-dialog">
+      <view class="title">提前多久提醒</view>
+      <view class="custom-start">{{customStart}} 开始倒计时</view>
+      <view class="wheel-wrap">
+        <view class="focus-band"></view>
+        <picker-view class="wheel" value="{{[customMinutes - 1]}}" indicator-style="height:84rpx;border:none" indicator-class="indicator" bindchange="previewLead" bindpickstart="beginRoll" bindpickend="endRoll">
+          <picker-view-column>
+            <view class="num {{index + 1 === customMinutes ? 'chosen' : ''}}" wx:for="{{leads}}" wx:key="*this">{{item}}</view>
+          </picker-view-column>
+        </picker-view>
+      </view>
+      <view class="row actions">
+        <button class="action" bindtap="cancelCustom">取消</button>
+        <button class="action save" bindtap="confirmCustom" disabled="{{rolling}}">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

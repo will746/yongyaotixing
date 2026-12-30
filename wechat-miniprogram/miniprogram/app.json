@@ -1,0 +1,41 @@
+{
+  "pages": [
+    "pages/bind/bind",
+    "pages/today/today",
+    "pages/settings/settings",
+    "pages/history/history",
+    "pages/plan/plan",
+    "pages/planDetail/planDetail",
+    "pages/medEdit/medEdit",
+    "pages/slotEdit/slotEdit"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#F2F2F5",
+    "navigationBarTitleText": "用药提醒",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F2F2F5",
+    "enablePullDownRefresh": true
+  },
+  "tabBar": {
+    "color": "#7A7D86",
+    "selectedColor": "#1677FF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/today/today",
+        "text": "今日用药",
+        "iconPath": "images/tab/today.png",
+        "selectedIconPath": "images/tab/today-active.png"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "设置",
+        "iconPath": "images/tab/settings.png",
+        "selectedIconPath": "images/tab/settings-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,9 @@
+{
+  "desc": "家庭自用体验版，不对外索引",
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "*"
+    }
+  ]
+}

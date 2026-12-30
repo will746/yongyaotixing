@@ -1,0 +1,353 @@
+page {
+  background-color: #F2F2F5;
+  color: #1E222A;
+  font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.page-wrap {
+  padding: 20rpx 32rpx 72rpx;
+  box-sizing: border-box;
+}
+
+.full-screen-page {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 16rpx 32rpx 36rpx;
+  overflow: hidden;
+}
+
+/* 整屏高度纯白圆角板，标准居中并略微上移保持舒适视觉重心 */
+.full-empty-panel {
+  flex: 1;
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 48rpx;
+  border: 1.2rpx solid #E9EDF5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx 56rpx 110rpx;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.empty-circle-icon {
+  width: 136rpx;
+  height: 136rpx;
+  border-radius: 999rpx;
+  background: #EAF2FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28rpx;
+}
+
+.empty-circle-img {
+  width: 82rpx;
+  height: 82rpx;
+}
+
+.btn-capsule {
+  width: 408rpx !important;
+  height: 92rpx;
+  line-height: 92rpx;
+  border-radius: 46rpx;
+  background: #1677FF;
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 600;
+  text-align: center;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 28rpx rgba(22, 119, 255, 0.26);
+}
+
+.btn-capsule::after {
+  border: none;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 与 Android App 完全一致的 20dp 纯白弥散投影卡片 */
+.app-card {
+  background: #FFFFFF;
+  border-radius: 40rpx;
+  padding: 28rpx 30rpx;
+  margin-bottom: 22rpx;
+  box-shadow: 0 10rpx 28rpx rgba(15, 23, 42, 0.045);
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 40rpx;
+  padding: 28rpx 30rpx;
+  margin-bottom: 22rpx;
+  box-shadow: 0 10rpx 28rpx rgba(15, 23, 42, 0.045);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28rpx 8rpx 16rpx;
+}
+
+.section-header-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.dot-blue {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 999rpx;
+  background: #1677FF;
+  margin-right: 12rpx;
+}
+
+.dot-red {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 999rpx;
+  background: #EF4444;
+  margin-right: 12rpx;
+}
+
+.dot-gray {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 999rpx;
+  background: #9AA5B5;
+  margin-right: 12rpx;
+}
+
+.section-title {
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #1E222A;
+}
+
+.section-count {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #7A7D86;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.row-between {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 与 App TakingActionBar 同款蓝光主按钮 */
+.btn-primary {
+  width: 100% !important;
+  margin: 0;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+  background: #1677FF;
+  color: #FFFFFF;
+  border-radius: 36rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  height: 94rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 12rpx 28rpx rgba(22, 119, 255, 0.24);
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-secondary {
+  width: 100% !important;
+  margin: 0;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  color: #4B5260;
+  border: 1.5rpx solid #DDE2EC;
+  border-radius: 32rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.btn-secondary::after {
+  border: none;
+}
+
+.btn-soft {
+  width: 100% !important;
+  margin: 0;
+  padding: 0 28rpx;
+  box-sizing: border-box;
+  background: #F4F6FA;
+  color: #1E222A;
+  border: 1.5rpx solid #E2E6EF;
+  border-radius: 26rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+  height: 82rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.btn-soft::after {
+  border: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+}
+
+.badge-blue {
+  background: #EAF2FF;
+  color: #1677FF;
+}
+
+.badge-green {
+  background: #ECFDF5;
+  color: #10B981;
+}
+
+.badge-gray {
+  background: #EEEEF2;
+  color: #7A7D86;
+}
+
+.badge-red {
+  background: #FEECEE;
+  color: #D9534F;
+}
+
+.badge-amber {
+  background: #FFFBEB;
+  color: #D97706;
+}
+
+/* 复刻 App 左侧蓝色竖条说明块 */
+.rule-box {
+  background: #F4F6FA;
+  border-radius: 22rpx;
+  padding: 18rpx 22rpx;
+  margin-top: 20rpx;
+}
+
+.rule-title-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.rule-bar {
+  width: 6rpx;
+  height: 22rpx;
+  border-radius: 4rpx;
+  background: #1677FF;
+  margin-right: 10rpx;
+}
+
+.rule-title {
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #1677FF;
+}
+
+.rule-text {
+  font-size: 25rpx;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.muted {
+  color: #7A7D86;
+  font-size: 24rpx;
+}
+
+.empty-panel {
+  background: #FFFFFF;
+  border-radius: 44rpx;
+  padding: 80rpx 44rpx;
+  text-align: center;
+  margin-top: 40rpx;
+  box-shadow: 0 12rpx 34rpx rgba(15, 23, 42, 0.05);
+}
+
+.empty-icon-wrap {
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 38rpx;
+  background: #F4F7FC;
+  margin: 0 auto 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-icon {
+  width: 96rpx;
+  height: 96rpx;
+}
+
+.empty-title {
+  width: 100%;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1E222A;
+  text-align: center;
+  margin-bottom: 14rpx;
+}
+
+.empty-desc {
+  width: 100%;
+  font-size: 26rpx;
+  color: #7A7D86;
+  line-height: 1.65;
+  text-align: center;
+  margin-bottom: 44rpx;
+}
+
+/* 冷启动时保留内容区位置，数据就绪后一次显示。 */
+.placeholder-card {background:#FFF;border-radius:32rpx;margin-bottom:20rpx;padding:4rpx 28rpx}
+.placeholder-row {height:92rpx;display:flex;align-items:center;justify-content:space-between}
+.placeholder-row+.placeholder-row {border-top:1rpx solid #F2F4F8}
+.placeholder-row view {height:24rpx;border-radius:12rpx;background:#EEF1F6;width:32%}
+.placeholder-row view+view {width:20%}
+.placeholder-bar {height:88rpx;background:#E6EAF1;border-radius:28rpx;margin:72rpx 0 24rpx}
+.load-retry {text-align:center;padding:96rpx 32rpx;color:#52647D;line-height:48rpx}

@@ -1,0 +1,110 @@
+<import src="../../templates/loading.wxml"/>
+<view wx:if="{{error}}" class="load-retry" bindtap="loadData">{{error}} · 点此重试</view>
+<block wx:elif="{{!ready}}"><template is="pageLoading" data="{{form:true}}"/></block>
+<view wx:else class="editor">
+  <view class="preview-wrap">
+    <view class="card preview">
+      <image class="package" src="{{preview}}" mode="aspectFit"/>
+      <view class="body">
+        <view class="name">{{name || '未命名药品'}}</view>
+        <view class="muted">{{previewTimes || '尚未选择服药时间段'}}</view>
+      </view>
+      <view class="amount">
+        <view><text>{{dosageValue || '—'}}</text>{{units[unitIndex]}}/次</view>
+        <view class="muted">{{isConditional ? '按情况' : '每天 ' + selectedSlots.length + ' 次'}}</view>
+      </view>
+    </view>
+  </view>
+  <scroll-view class="form-body" scroll-y enhanced show-scrollbar="{{false}}">
+  <view class="form-inner">
+  <view class="caption">基本信息</view>
+  <view class="card">
+    <view class="label">药品名称</view>
+    <input class="field" value="{{name}}" data-field="name" placeholder="如：苯磺酸氨氯地平片" bindinput="onFieldInput"/>
+    <view class="label">药品厂家（选填）</view>
+    <input class="field" value="{{manufacturer}}" data-field="manufacturer" placeholder="如：某某制药有限公司" bindinput="onFieldInput"/>
+    <view class="between dose">
+      <view class="label">每次用量</view>
+      <view class="stepper"><view bindtap="stepDose" data-step="-1">−</view>
+        <input type="digit" maxlength="6" value="{{dosageValue}}" data-field="dosageValue" bindinput="onFieldInput"/>
+        <view bindtap="stepDose" data-step="1">＋</view>
+      </view>
+    </view>
+    <view class="wrap"><view wx:for="{{units}}" wx:key="*this" data-index="{{index}}" class="choice unit {{unitIndex === index ? 'on' : ''}}" bindtap="chooseUnit">{{item}}</view></view>
+  </view>
+  <view class="caption">服用方式</view>
+  <view class="card">
+    <view class="two">
+      <view class="choice {{!isConditional ? 'on' : ''}}" data-mode="regular" bindtap="chooseMode">按时服用<view class="hint">服药日按设定时间提醒</view></view>
+      <view class="choice {{isConditional ? 'on' : ''}}" data-mode="optional" bindtap="chooseMode">按需服用<view class="hint">按医嘱在需要时服用</view></view>
+    </view>
+    <view class="schedule-section divider">
+      <view class="schedule-heading">
+        <text>服药时间段</text>
+        <view class="add-slot" bindtap="addSlot" aria-role="button">＋ 自定义时间段</view>
+      </view>
+      <view class="frequency-options">
+        <view wx:for="{{frequencies}}" wx:key="*this" class="frequency {{preset === index + 1 ? 'chosen' : ''}}"
+          data-count="{{index + 1}}" bindtap="choosePreset" aria-role="button"
+          aria-label="{{item}}{{preset === index + 1 ? ' 已选中' : ''}}">{{item}}</view>
+      </view>
+      <view wx:if="{{!slotChoices.length}}" class="no-slots" bindtap="addSlot" aria-role="button">选择上方频次，或添加自定义时间段</view>
+      <view wx:for="{{slotChoices}}" wx:key="code" class="slot-row {{item.checked ? 'chosen' : ''}}"
+        data-code="{{item.code}}" bindtap="toggleSlot" aria-role="checkbox" aria-checked="{{item.checked}}"
+        aria-label="{{item.timeText}} {{item.label}}">
+        <image class="slot-icon" src="{{item.icon}}" mode="aspectFit" aria-hidden="true"/>
+        <text class="slot-clock tnum">{{item.timeText}}</text>
+        <view class="slot-separator"></view>
+        <text class="slot-label">{{item.label}}</text>
+        <view class="slot-check"></view>
+      </view>
+    </view>
+    <view class="divider label">服药日期</view>
+    <view class="two">
+      <view class="choice {{!customDays ? 'on' : ''}}" data-mode="daily" bindtap="chooseCycle">每天</view>
+      <view class="choice {{customDays ? 'on' : ''}}" data-mode="custom" bindtap="chooseCycle">自定义周期</view>
+    </view>
+    <view class="week" wx:if="{{customDays}}">
+      <view wx:for="{{weekdayChoices}}" wx:key="value" data-day="{{item.value}}" class="choice {{item.checked ? 'on' : ''}}" bindtap="toggleDay">{{weekLabels[index]}}</view>
+    </view>
+  </view>
+  <view class="between caption">包装外形
+    <view class="colors"><view wx:for="{{colors}}" wx:key="*this" class="color {{color === item ? 'picked' : ''}}" style="color:{{item}}" data-color="{{item}}" bindtap="chooseColor"><view></view></view></view>
+  </view>
+  <view class="card three">
+    <view class="choice shape {{item.selected ? 'on' : ''}}" wx:for="{{packages}}" wx:key="key" data-shape="{{item.key}}" bindtap="chooseShape">
+      <image mode="aspectFit" src="{{item.icon}}"/>{{item.label}}
+    </view>
+  </view>
+  <view class="between caption">所属分类<view class="link" bindtap="moreCategories">＋ 添加更多</view></view>
+  <view class="card wrap"><view class="choice {{item.checked ? 'on' : ''}}" wx:for="{{categoryChoices}}" wx:key="value" data-value="{{item.value}}" bindtap="toggleCategory">{{item.value}}</view></view>
+  <view class="caption">功效与备忘</view>
+  <view class="card">
+    <view class="label">功效作用</view>
+    <input class="field" value="{{purpose}}" data-field="purpose" bindinput="onFieldInput" placeholder="如：降血压、保护心脑血管"/>
+    <view class="label">服用备忘</view>
+    <textarea class="field notes" auto-height maxlength="-1" value="{{notes}}" data-field="notes" bindinput="onFieldInput" placeholder="记录用法和注意事项"/>
+    <block wx:if="{{!enabled}}">
+      <view class="between label">已停用<view class="link" bindtap="restore">恢复服用</view></view>
+      <input class="field" value="{{pauseReason}}" data-field="pauseReason" bindinput="onFieldInput" placeholder="停用说明"/>
+    </block>
+  </view>
+  </view>
+  </scroll-view>
+  <view class="footer">
+    <button class="submit" loading="{{saving}}" bindtap="onSave" disabled="{{saving || !name || !selectedSlots.length || !selectedWeekdays.length}}">{{!name ? '请先输入药品名称' : !selectedWeekdays.length ? '请至少选择一个服药日' : !selectedSlots.length ? '请先选择服药时间段' : '保存方案'}}</button>
+  </view>
+  <slot-dialog wx:if="{{dialog}}" config="{{dialog}}" slots="{{otherSlots}}" bind:save="saveSlot" bind:close="closeDialog"/>
+  <view class="overlay" wx:if="{{showCategories}}" catchtouchmove="noop">
+    <view class="category-sheet">
+      <view class="between label">添加分类<view class="close" bindtap="closeCategories" aria-label="关闭">×</view></view>
+      <view class="between">
+        <input class="field body" data-field="newCategory" bindinput="onFieldInput" placeholder="自定义分类" maxlength="20"/>
+        <view class="link" bindtap="addCategory">添加</view>
+      </view>
+      <scroll-view scroll-y class="more">
+        <view class="wrap"><view class="choice" wx:for="{{more}}" wx:key="*this" data-value="{{item}}" bindtap="addCategory">{{item}}</view></view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

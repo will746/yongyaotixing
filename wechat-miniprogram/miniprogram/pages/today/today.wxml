@@ -1,0 +1,201 @@
+<view class="dashboard-page" wx:if="{{familyCode}}">
+  <!-- 精简顶部标题栏：左侧家庭胶囊/头像直切 + 右侧无框日期日历入口 -->
+  <view class="top-bar">
+    <view class="family-strip" aria-label="切换亲属家庭">
+      <view
+        wx:for="{{families}}"
+        wx:key="familyCode"
+        class="family-ball {{item.avatarTone}} {{item.active ? 'active' : 'inactive'}}"
+        data-code="{{item.familyCode}}"
+        bindtap="onSwitchFamily"
+        aria-role="button"
+        aria-label="{{item.familyName}}{{item.active ? '（当前查看）' : '，点击切换'}}"
+        hover-class="ball-pressed"
+      >
+        <text class="ball-char">{{item.avatarChar}}</text>
+      </view>
+    </view>
+
+    <view class="top-right">
+      <view
+        class="back-today-pill"
+        wx:if="{{isHistoryDate}}"
+        bindtap="backToToday"
+        aria-role="button"
+        hover-class="back-today-pressed"
+      >回到今天</view>
+      <view
+        class="date-action"
+        bindtap="goHistory"
+        aria-role="button"
+        aria-label="查看服药日历"
+        hover-class="date-pressed"
+      >
+        <image class="date-cal-icon" src="{{icons.calendar}}" mode="aspectFit" />
+        <text class="date-text tnum">{{dateStr}}</text>
+        <text class="date-chevron" aria-hidden="true">›</text>
+      </view>
+    </view>
+
+    <view wx:if="{{loading || (!dashboardReady && !errorMsg)}}" class="top-progress" aria-label="正在同步"></view>
+  </view>
+
+  <!-- 骨架屏（清单表格形态） -->
+  <view class="sheet-wait" wx:if="{{!dashboardReady && !errorMsg}}" aria-label="正在加载今日服药清单">
+    <view class="wait-slot"></view>
+    <view class="wait-table">
+      <view class="wait-row" wx:for="{{[1, 2, 3, 4, 5]}}" wx:key="*this">
+        <view></view><view></view><view></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载错误 -->
+  <view class="app-card error-card" wx:elif="{{errorMsg}}">
+    <view class="error-text">{{errorMsg}}</view>
+    <button class="btn-soft mt-16" bindtap="onRetryTap">重试加载</button>
+  </view>
+
+  <!-- 无任何用药方案 -->
+  <view class="full-empty-panel empty-tall" wx:elif="{{!pages.length || !hasAnyRows}}">
+    <view class="empty-circle-icon">
+      <image class="empty-circle-img" src="{{icons.capsuleLogo}}" mode="aspectFit" />
+    </view>
+    <view class="empty-title">{{isHistoryDate ? '当天暂无服药记录' : (hasAnyMeds ? '今日暂无应服药物' : '暂无用药方案')}}</view>
+    <view class="empty-desc">{{isHistoryDate ? '可切换日历查看其他日期，或回到今天' : '添加用药方案或等待 App 同步'}}</view>
+    <button class="btn-capsule" wx:if="{{isHistoryDate}}" bindtap="backToToday">回到今天</button>
+    <button class="btn-capsule" wx:else bindtap="goPlan">管理用药方案</button>
+  </view>
+
+  <!-- 核心看板：原有横向时段 Tab + 3 列分组表格，Tab 下方整块自由滚动 -->
+  <block wx:else>
+    <scroll-view class="time-nav" scroll-x scroll-with-animation scroll-into-view="slot-{{slotIndex}}" show-scrollbar="{{false}}">
+      <view class="time-track">
+        <view
+          wx:for="{{pages}}"
+          wx:key="code"
+          class="slot-tab"
+          id="slot-{{index}}"
+          data-index="{{index}}"
+          bindtap="tapSlot"
+          aria-role="button"
+          aria-label="{{item.label}} {{item.time}}{{item.done ? ' 已完成' : item.partial ? ' 部分服用' : ''}}"
+        >
+          <view class="slot-label tnum {{item.done ? 'completed-time' : ''}} {{slotIndex === index ? 'selected-time' : ''}}">
+            <text>{{item.time}}</text>
+            <image
+              class="slot-done-face"
+              wx:if="{{item.done || item.partial}}"
+              src="{{item.done ? icons.slotSun : icons.slotSunGray}}"
+              mode="aspectFit"
+              aria-hidden="true"
+            />
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <swiper class="sheets" current="{{slotIndex}}" duration="230" bindchange="swipeSlot">
+      <swiper-item wx:for="{{pages}}" wx:key="code">
+        <view class="sheet-page">
+          <scroll-view
+            scroll-y
+            class="sheet-scroll"
+            enhanced
+            show-scrollbar="{{false}}"
+            refresher-enabled="{{true}}"
+            refresher-triggered="{{refresherTriggered}}"
+            bindrefresherrefresh="onScrollRefresh"
+          >
+            <view class="row-between subtotal">
+              <view class="subtotal-left">
+                <text class="subtotal-slot">{{item.label}}</text>
+                <text class="subtotal-sep">·</text>
+                <text>当前已服用 <text class="taken">{{item.taken}}</text> 种</text>
+              </view>
+              <text class="clock-stamp" wx:if="{{item.clock}}">{{item.clock}} 打卡</text>
+              <text class="done-chip" wx:elif="{{item.done}}">已完成</text>
+              <text class="skipped-chip" wx:elif="{{item.allSkipped}}">本顿无需服用</text>
+              <text class="sync-stamp" wx:elif="{{!isHistoryDate}}">{{pendingPlan ? '待 App 同步' : hasSynced ? lastSyncLabel + ' 同步' : '等待同步'}}</text>
+            </view>
+
+            <view class="notice" wx:if="{{!item.tables.length}}">该时段暂无应服药品</view>
+            <view
+              wx:for="{{item.tables}}"
+              wx:for-item="table"
+              wx:key="key"
+              class="table {{table.key}}"
+            >
+              <view class="table-row table-head">
+                <view class="drug-name"><view class="accent"></view>{{table.title}}</view>
+                <view>每次剂量</view>
+                <view>状态</view>
+              </view>
+              <view
+                class="table-row table-data-row"
+                wx:for="{{table.rows}}"
+                wx:for-item="med"
+                wx:key="id"
+                data-slot="{{item.code}}"
+                data-id="{{med.id}}"
+                bindtap="openMedDetail"
+                hover-class="row-pressed"
+              >
+                <view class="drug-name {{med.stopping ? 'stopping' : ''}}">
+                  {{med.name}}<text wx:if="{{med.stopping}}" class="sync-note">停用待同步</text>
+                </view>
+                <view class="tnum">{{med.doseText || '未记录'}}</view>
+                <view class="status {{med.status}}">{{med.label}}</view>
+              </view>
+            </view>
+            <view class="sheet-bottom-pad"></view>
+          </scroll-view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </block>
+
+  <!-- 药品详情底部浮层 -->
+  <view class="modal-mask" wx:if="{{detailMed}}" bindtap="closeMedDetail">
+    <view class="modal-sheet" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="row-between">
+        <view class="row flex-1">
+          <view class="pkg-icon-bg lg">
+            <image class="pkg-icon lg" src="{{detailMed.iconSrc}}" mode="aspectFit" />
+          </view>
+          <view class="prn-info">
+            <view class="sheet-name">{{detailMed.name}}</view>
+            <view class="muted">{{detailMed.category}}{{detailMed.purpose ? ' · ' + detailMed.purpose : ''}}</view>
+          </view>
+        </view>
+        <view class="badge {{detailMed.isTaken ? 'badge-green' : 'badge-gray'}}">
+          {{detailMed.statusLabel}}
+        </view>
+      </view>
+
+      <view class="sheet-kv-grid">
+        <view class="sheet-kv">
+          <text class="kv-label">每次剂量</text>
+          <text class="kv-val blue">{{detailMed.dosageText}}</text>
+        </view>
+        <view class="sheet-kv">
+          <text class="kv-label">服用周期</text>
+          <text class="kv-val">{{detailMed.freqText}}</text>
+        </view>
+      </view>
+
+      <view class="rule-box" wx:if="{{detailMed.notes}}">
+        <view class="rule-title-row">
+          <view class="rule-bar"></view>
+          <text class="rule-title">服用说明</text>
+        </view>
+        <view class="rule-text">{{detailMed.notes}}</view>
+      </view>
+
+      <view class="pause-note" wx:if="{{detailMed.pauseReason}}">停用说明：{{detailMed.pauseReason}}</view>
+      <view class="muted mt-16" wx:if="{{detailMed.manufacturer}}">生产厂家：{{detailMed.manufacturer}}</view>
+      <button class="btn-soft mt-24" bindtap="closeMedDetail">关闭</button>
+    </view>
+  </view>
+</view>

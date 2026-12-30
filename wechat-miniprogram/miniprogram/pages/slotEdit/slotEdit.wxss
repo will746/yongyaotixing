@@ -1,0 +1,15 @@
+.reminders {padding:28rpx 40rpx calc(56rpx + env(safe-area-inset-bottom))}
+.caption {font-size:25rpx;color:#7A7D86;margin:0 8rpx 16rpx;font-weight:500}
+.slot-list {border-radius:36rpx;background:#FFF;padding:8rpx 28rpx}
+.slot,.add {display:flex;align-items:center;min-height:92rpx;transition:transform .15s}
+.slot,.empty {border-bottom:1rpx solid #F3F4F8}
+.slot {padding:0 8rpx}
+.phase {width:40rpx;height:40rpx;margin-right:20rpx}
+.time {font-size:32rpx;color:#1E222A;font-weight:700;letter-spacing:.4rpx}
+.slot-name {flex:1;margin:0 24rpx;font-size:28rpx;font-weight:500;color:#7A7D86}
+.chevron {width:14rpx;height:14rpx;transform:rotate(45deg);margin-right:12rpx;border-top:3rpx solid #C8CDD6;border-right:3rpx solid #C8CDD6}
+.add {justify-content:center;gap:12rpx;color:#1677FF;font-size:28rpx;font-weight:600}
+.plus {position:relative;width:26rpx;height:3rpx;border-radius:3rpx;background:currentColor}
+.plus::after {content:"";position:absolute;inset:0;background:currentColor;border-radius:inherit;transform:rotate(90deg)}
+.pressed {transform:scale(.985)}
+.empty {font-size:26rpx;color:#8C909A;line-height:100rpx;text-align:center}

@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 圆角深蓝底板，适配澎湃 OS 超级岛纯黑底与通知栏浅/深色背景 -->
+    <path
+        android:fillColor="#FF2563EB"
+        android:pathData="M6,2h12c2.21,0 4,1.79 4,4v12c0,2.21 -1.79,4 -4,4H6c-2.21,0 -4,-1.79 -4,-4V6c0,-2.21 1.79,-4 4,-4z" />
+    <!-- 居中倾斜 45 度药丸胶囊轮廓与左半透明分层效果 -->
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:rotation="-45">
+        <!-- 完整白色胶囊底 -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M9.2,6.2h5.6c1.55,0 2.8,1.25 2.8,2.8v6c0,1.55 -1.25,2.8 -2.8,2.8H9.2c-1.55,0 -2.8,-1.25 -2.8,-2.8V9c0,-1.55 1.25,-2.8 2.8,-2.8z" />
+        <!-- 下半浅蓝胶囊分隔，增强识别度 -->
+        <path
+            android:fillColor="#FF93C5FD"
+            android:pathData="M6.4,12h11.2v3c0,1.55 -1.25,2.8 -2.8,2.8H9.2c-1.55,0 -2.8,-1.25 -2.8,-2.8v-3z" />
+    </group>
+</vector>

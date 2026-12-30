@@ -1,0 +1,85 @@
+<resources>
+    <style name="MedicationWidgetStrip">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">68dp</item>
+        <item name="android:background">@drawable/widget_background</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:layoutDirection">ltr</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:paddingVertical">10dp</item>
+        <item name="android:baselineAligned">false</item>
+    </style>
+
+    <style name="MedicationWidgetSlot">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:baselineAligned">false</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingHorizontal">2dp</item>
+    </style>
+
+    <style name="MedicationWidgetSlotTextColumn">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center_horizontal</item>
+    </style>
+
+    <style name="MedicationWidgetIcon">
+        <item name="android:layout_width">32dp</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:layout_marginEnd">7dp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="MedicationWidgetIcon.Compact">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:layout_marginEnd">2.5dp</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="MedicationWidgetText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/widget_done</item>
+    </style>
+
+    <style name="MedicationWidgetText.Time">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/widget_time</item>
+    </style>
+
+    <style name="MedicationWidgetText.Time.Compact">
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="MedicationWidgetText.Done">
+        <item name="android:text">@string/widget_done</item>
+        <item name="android:textColor">@color/widget_done</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:layout_marginTop">2dp</item>
+    </style>
+
+    <style name="MedicationWidgetText.Pending">
+        <item name="android:text">@string/widget_pending</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/widget_pending_sub</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:layout_marginTop">2dp</item>
+    </style>
+</resources>

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "提醒与闹钟",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "slot-dialog": "/components/slot-dialog/index"
+  }
+}

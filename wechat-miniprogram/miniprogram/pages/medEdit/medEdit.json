@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "编辑药品",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "slot-dialog": "/components/slot-dialog/index"
+  }
+}

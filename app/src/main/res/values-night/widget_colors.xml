@@ -1,0 +1,24 @@
+<resources>
+    <color name="widget_surface_top">#222B3A</color>
+    <color name="widget_surface_bottom">#1B2330</color>
+    <color name="widget_stroke">#334157</color>
+    <color name="widget_divider">#B33D4A5F</color>
+    <color name="widget_pending_card_bg">#223552</color>
+    <color name="widget_pending_card_stroke">#324D75</color>
+    <color name="widget_done_card_bg">#183631</color>
+    <color name="widget_done_card_stroke">#28564E</color>
+    <color name="widget_more_bg">#223552</color>
+    <color name="widget_time">#F1F5FD</color>
+    <color name="widget_done">#95A3B8</color>
+    <color name="widget_pending">#7AB8FF</color>
+    <color name="widget_pending_sub">#7AB8FF</color>
+    <color name="widget_smile_bg">#204A46</color>
+    <color name="widget_smile">#82E5BC</color>
+    <color name="widget_pill_bg">#22324A</color>
+    <color name="widget_pill_ring">#426699</color>
+    <color name="widget_pill">#3B8DFF</color>
+    <color name="widget_pill_dark">#1D64D6</color>
+    <color name="widget_pill_light">#8AC5FF</color>
+    <color name="widget_pill_cap">#F4F8FF</color>
+    <color name="widget_pill_cap_shade">#CFDDF0</color>
+</resources>

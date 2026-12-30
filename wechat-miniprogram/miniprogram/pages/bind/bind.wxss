@@ -1,0 +1,144 @@
+page {
+  background: #FFFFFF;
+}
+
+.entry {
+  min-height: 100vh;
+  padding: 12vh 48rpx calc(48rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  font-family: "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  color: #1E222A;
+  text-align: center;
+}
+
+.entry-content {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+  margin: 0 auto 32rpx;
+  background: #EAF2FF;
+}
+
+.brand-icon {
+  width: 80rpx;
+  height: 80rpx;
+}
+
+.breathing {
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% { opacity: 0.56; transform: scale(0.94); }
+}
+
+.entry-title {
+  font-size: 44rpx;
+  line-height: 64rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.entry-note {
+  color: #52647D;
+  font-size: 26rpx;
+  line-height: 40rpx;
+}
+
+.pin-wrap {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 48rpx;
+}
+
+.pin-box {
+  width: 14.8%;
+  height: 112rpx;
+  line-height: 108rpx;
+  border-radius: 20rpx;
+  box-sizing: border-box;
+  background: #F4F6FA;
+  border: 2rpx solid transparent;
+  font-size: 48rpx;
+  font-weight: 600;
+}
+
+.pin-box.active {
+  border-color: #1664D9;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 6rpx #EAF2FF;
+}
+
+.pin-box.filled {
+  background: #EAF2FF;
+}
+
+.pin-real-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.err-text {
+  min-height: 40rpx;
+  margin: 8rpx 0 16rpx;
+  color: #B33330;
+  font-size: 26rpx;
+  line-height: 40rpx;
+}
+
+.entry-action, .paste-link {
+  width: 100% !important;
+  padding: 0;
+  height: 96rpx;
+  line-height: 96rpx;
+  border-radius: 32rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: #1664D9;
+}
+
+.entry-action::after, .paste-link::after {
+  border: none;
+}
+
+.entry-action[disabled] {
+  color: #52647D;
+  background: #EAF2FF;
+}
+
+.paste-link {
+  margin-top: 8rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1664D9;
+  background: transparent;
+}
+
+.retry {
+  margin-top: 48rpx;
+}
+
+.pressed {
+  opacity: 0.8;
+}
+
+@media (max-height: 560px) {
+  .entry { padding-top: 32rpx; }
+  .brand { width: 96rpx; height: 96rpx; margin-bottom: 16rpx; }
+  .brand-icon { width: 64rpx; height: 64rpx; }
+  .pin-wrap { margin-top: 32rpx; }
+}

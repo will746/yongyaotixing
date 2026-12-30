@@ -1,0 +1,24 @@
+<view class="load-retry" wx:if="{{error}}">{{error}}</view>
+<view class="page-wrap" wx:elif="{{med}}">
+  <view class="panel">
+    <view class="summary">
+      <image mode="aspectFit" style="background:{{med.tint}}" src="{{med.iconSrc}}"/>
+      <view class="info"><view class="name">{{med.name}}</view><view>{{med.category}}</view><view>{{med.manufacturer}}</view></view>
+      <text class="state {{med.enabled ? 'on' : ''}}">{{med.enabled ? '服用中' : '已停用'}}</text>
+    </view>
+    <view class="facts">
+      <view>服用频率<view class="value">{{med.isConditional ? '按需服用' : med.freqText + ' · ' + (med.times.length ? med.times.length + ' 次/天' : '未设置时间')}}</view></view>
+      <view>每次服用<view class="value blue">{{med.dosageText}}</view></view>
+    </view>
+  </view>
+  <view class="panel"><view class="title">服药时间</view>
+    <view wx:for="{{med.times}}" wx:key="code" class="time">{{item.label}}<text class="tnum">{{item.time}}</text></view>
+    <view wx:if="{{!med.times.length}}">未设置</view>
+  </view>
+  <view class="panel"><view class="title">功效与备忘</view>
+    <view wx:if="{{med.purpose}}" class="row"><text>功效</text>{{med.purpose}}</view>
+    <view wx:if="{{med.notes}}" class="row"><text>备忘</text>{{med.notes}}</view>
+    <view wx:if="{{med.pauseReason}}" class="row"><text>停用说明</text>{{med.pauseReason}}</view>
+    <view wx:if="{{!med.purpose && !med.notes && !med.pauseReason}}">暂无补充说明</view>
+  </view>
+</view>

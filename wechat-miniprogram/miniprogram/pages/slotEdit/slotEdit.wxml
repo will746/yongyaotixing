@@ -1,0 +1,21 @@
+<page-meta page-style="{{draft ? 'overflow:hidden' : ''}}"/>
+<import src="../../templates/loading.wxml"/>
+<view wx:if="{{error}}" class="load-retry" bindtap="loadData">{{error}} · 点此重试</view>
+<block wx:elif="{{!ready}}"><template is="pageLoading" data="{{form:true}}"/></block>
+<view class="page-wrap reminders" wx:else>
+  <view class="caption">服药时间段</view>
+  <view class="slot-list">
+    <view wx:if="{{!slots.length}}" class="empty">暂无服药时间</view>
+    <view wx:for="{{slots}}" wx:key="code" class="slot" data-code="{{item.code}}" bindtap="edit"
+      hover-class="pressed" aria-role="button" aria-label="编辑 {{item.timeText}} {{item.label}} {{item.mode}}{{item.lead}}">
+      <image src="{{item.icon}}" class="phase" mode="aspectFit" aria-hidden="true"/>
+      <text class="time tnum">{{item.timeText}}</text>
+      <text class="slot-name">{{item.label}}</text>
+      <view class="chevron"></view>
+    </view>
+    <view class="add" hover-class="pressed" bindtap="add" aria-role="button">
+      <view class="plus"></view>添加服药时间
+    </view>
+  </view>
+  <slot-dialog wx:if="{{draft}}" config="{{draft}}" slots="{{slots}}" editing="{{editing}}" busy="{{saving}}" bind:save="save" bind:remove="remove" bind:close="close"/>
+</view>

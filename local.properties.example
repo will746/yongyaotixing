@@ -1,0 +1,9 @@
+# Copy this file to local.properties and fill in your local machine values.
+# local.properties is git-ignored and must NOT be committed.
+
+# Path to your local Android SDK (usually generated automatically by Android Studio)
+sdk.dir=/path/to/Android/sdk
+
+# Optional: CloudBase HTTP endpoint for Family Cloud Sync (also supports FAMILY_SYNC_ENDPOINT env var)
+# Example: https://<env-id>-<tenant>.<region>.app.tcloudbase.com/familySync
+familySync.endpointUrl=

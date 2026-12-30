@@ -1,0 +1,46 @@
+<view class="entry">
+  <view class="entry-content">
+    <view class="brand {{stage === 'checking' ? 'breathing' : ''}}" aria-label="{{stage === 'checking' ? '正在确认绑定状态' : '用药提醒'}}">
+      <image class="brand-icon" src="{{icons.capsuleLogo}}" mode="aspectFit" />
+    </view>
+
+    <block wx:if="{{stage === 'input'}}">
+      <view class="entry-title">{{isAddMode ? '添加亲属家庭' : '输入绑定码'}}</view>
+      <view class="entry-note">在用药提醒 App 的「设置」中点「微信绑定码」</view>
+      <view class="entry-note">绑定码 5 分钟内有效</view>
+      <view class="pin-wrap">
+        <view
+          wx:for="{{[0, 1, 2, 3, 4, 5]}}"
+          wx:key="*this"
+          aria-hidden="true"
+          class="pin-box tnum {{pairDigits[index] ? 'filled' : ''}} {{focused && pairCode.length === index ? 'active' : ''}}"
+        >{{pairDigits[index]}}</view>
+        <input
+          class="pin-real-input"
+          aria-label="输入六位数字绑定码"
+          type="number"
+          maxlength="-1"
+          disabled="{{submitting}}"
+          value="{{pairCode}}"
+          bindfocus="onFocusChange"
+          bindblur="onFocusChange"
+          bindinput="onPairInput"
+          bindconfirm="onRedeemPairCode"
+          cursor-spacing="96"
+        />
+      </view>
+      <view class="err-text" aria-role="alert">{{errorMsg}}</view>
+      <button class="entry-action" hover-class="pressed" loading="{{submitting}}"
+        disabled="{{submitting || (pairCode.length > 0 && pairCode.length < 6)}}" bindtap="onPrimaryTap">
+        {{submitting ? '正在绑定' : (pairCode.length === 6 ? '确认绑定' : pairCode ? '请输满 6 位' : '粘贴并绑定')}}
+      </button>
+      <button class="paste-link" wx:if="{{pairCode && !submitting}}" hover-class="pressed" bindtap="onPasteClipboard">重新粘贴</button>
+    </block>
+
+    <block wx:elif="{{stage === 'error'}}">
+      <view class="entry-title">暂时无法打开</view>
+      <view class="entry-note">{{errorMsg || '请检查网络后重试'}}</view>
+      <button class="entry-action retry" hover-class="pressed" bindtap="checkBinding">重试</button>
+    </block>
+  </view>
+</view>

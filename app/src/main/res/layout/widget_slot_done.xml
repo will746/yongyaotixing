@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_slot_root"
+    style="@style/MedicationWidgetSlot">
+
+    <ImageView
+        android:id="@+id/widget_icon"
+        style="@style/MedicationWidgetIcon"
+        android:src="@drawable/ic_slot_sun" />
+
+    <ImageView
+        android:id="@+id/widget_icon_small"
+        style="@style/MedicationWidgetIcon.Compact"
+        android:src="@drawable/ic_slot_sun" />
+
+    <LinearLayout style="@style/MedicationWidgetSlotTextColumn">
+
+        <TextView
+            android:id="@+id/widget_time"
+            style="@style/MedicationWidgetText.Time"
+            android:textColor="@color/widget_time" />
+
+        <TextView
+            android:id="@+id/widget_time_small"
+            style="@style/MedicationWidgetText.Time.Compact"
+            android:textColor="@color/widget_time" />
+
+        <TextView style="@style/MedicationWidgetText.Done" />
+    </LinearLayout>
+</LinearLayout>

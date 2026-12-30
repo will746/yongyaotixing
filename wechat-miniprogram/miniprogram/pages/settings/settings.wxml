@@ -1,0 +1,86 @@
+<import src="../../templates/loading.wxml" />
+<view wx:if="{{error}}" class="load-retry" bindtap="loadInfo">{{error}} · 点此重试</view>
+<block wx:elif="{{!ready}}">
+  <template is="pageLoading" data="{{form: false}}" />
+</block>
+<view class="page-wrap" wx:else>
+  <!-- 1. 核心管理入口组（左浅蓝圆角图标块 + 标题 + 右侧计数 + 箭头） -->
+  <view class="menu-card">
+    <view class="menu-row" bindtap="goReminders">
+      <view class="row menu-left">
+        <view class="menu-icon-bg"><image class="menu-icon" src="{{icons.bell}}" mode="aspectFit" /></view>
+        <text class="menu-title">提醒与闹钟</text>
+      </view>
+      <view class="row menu-right"><text class="menu-meta">{{slotCount}} 个时段</text><text class="menu-arrow">›</text></view>
+    </view>
+    <view class="menu-divider"></view>
+    <view class="menu-row" bindtap="goPlan">
+      <view class="row menu-left">
+        <view class="menu-icon-bg">
+          <image class="menu-icon" src="{{icons.planBlue}}" mode="aspectFit" />
+        </view>
+        <text class="menu-title">用药方案</text>
+      </view>
+      <view class="row menu-right">
+        <text class="badge badge-blue">{{medCount}} 种</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="app-card sync-card">
+    <view class="row-between sync-head">
+      <view class="row">
+        <view class="menu-icon-bg sm">
+          <image class="menu-icon sm" src="{{icons.syncBlue}}" mode="aspectFit" />
+        </view>
+        <text class="sync-title">家庭同步</text>
+        <text class="sync-count tnum" wx:if="{{families.length > 1}}">{{families.length}} 个</text>
+      </view>
+      <view class="row">
+        <view class="badge {{hasSynced ? 'badge-green' : 'badge-blue'}}">
+          {{pendingPlan ? '待 App 同步' : hasSynced ? '已同步' : '尚未同步'}}
+        </view>
+        <view class="sync-more" bindtap="showSyncMenu" aria-role="button" aria-label="家庭同步更多选项" hover-class="sync-more-active">
+          <view></view><view></view><view></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="family-list">
+      <view
+        wx:for="{{families}}"
+        wx:key="familyCode"
+        class="family-row {{item.active ? 'active' : ''}}"
+        data-code="{{item.familyCode}}"
+        bindtap="onSwitchFamily"
+        hover-class="family-row-pressed"
+      >
+        <view class="family-avatar sm {{item.avatarTone}}">
+          <text class="avatar-char">{{item.avatarChar}}</text>
+        </view>
+        <view class="family-row-info">
+          <view class="family-name-line">
+            <text class="family-row-name">{{item.familyName}}</text>
+            <text class="current-tag" wx:if="{{item.active && families.length > 1}}">当前</text>
+          </view>
+          <view class="family-row-meta">{{item.active ? (lastSyncLabel + (lastAppDeviceName ? ' · ' + lastAppDeviceName : '')) : item.syncMeta}}</view>
+        </view>
+        <image
+          class="family-check"
+          wx:if="{{item.active}}"
+          src="{{icons.checkGreen}}"
+          mode="aspectFit"
+          aria-label="当前家庭"
+        />
+        <text class="family-switch-hint" wx:else>切换</text>
+      </view>
+    </view>
+
+    <button class="bind-new-btn" bindtap="goBindFamily" hover-class="bind-new-pressed">
+      <text class="bind-new-plus">＋</text>
+      <text>绑定新家庭码</text>
+    </button>
+  </view>
+
+</view>

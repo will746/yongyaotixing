@@ -1,0 +1,39 @@
+# Gradle / Android build artifacts
+.gradle/
+build/
+app/build/
+.kotlin/
+captures/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# IDE / local environment
+.idea/
+*.iml
+local.properties
+.DS_Store
+.env
+.env.*
+
+# Agent / design tooling local artifacts
+.agents/
+.archify/
+.oil-ui/
+
+# Signing keys & certificates
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+
+# WeChat Mini Program / CloudBase local & secret configs
+wechat-miniprogram/**/node_modules/
+wechat-miniprogram/project.config.json
+wechat-miniprogram/project.private.config.json
+wechat-miniprogram/cloudbaserc.json
+wechat-miniprogram/miniprogram/config.local.js

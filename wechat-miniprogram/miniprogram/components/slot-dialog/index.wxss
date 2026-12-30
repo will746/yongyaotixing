@@ -1,0 +1,70 @@
+.shade {
+  position:fixed;inset:0;z-index:110;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(17,24,36,.36);color:#1E222A;font-size:30rpx;font-variant-numeric:tabular-nums
+}
+.dialog {
+  display:flex;flex-direction:column;width:100%;max-width:560px;max-height:96vh;
+  background:#F2F2F5;border-radius:52rpx 52rpx 0 0;overflow:hidden;
+  animation:rise .28s cubic-bezier(.2,.78,.28,1)
+}
+@keyframes rise {from {transform:translateY(100%)} to {transform:translateY(0)}}
+.between,.row,.preview,.close,.num,.lead {display:flex;align-items:center}
+.between {justify-content:space-between;gap:24rpx}
+.row {gap:18rpx}
+.header,.footer {flex-shrink:0}
+.header {padding:34rpx 40rpx 24rpx;border-bottom:1rpx solid #E4E6EB}
+.title {font-size:36rpx;line-height:50rpx;font-weight:600}
+.preview {margin-top:4rpx;gap:10rpx;color:#1677FF;font-size:26rpx;line-height:36rpx;font-weight:500}
+.preview image {width:30rpx;height:30rpx}
+.close {justify-content:center;width:76rpx;height:76rpx;border-radius:50%;background:#FFF;border:1rpx solid #DDE2EC}
+.close view,.close view::after {width:38rpx;height:4rpx;border-radius:4rpx;background:#4B5260;transform:rotate(45deg)}
+.close view::after {content:"";display:block;transform:rotate(90deg)}
+.body {height:1056rpx;flex:0 1 auto;min-height:0;max-height:calc(96vh - 292rpx - env(safe-area-inset-bottom))}
+.body.compact {height:924rpx}
+.fields {padding:24rpx 40rpx}
+.wheel-wrap {position:relative;background:#FFF;border-radius:40rpx;height:412rpx;overflow:hidden}
+.focus-band {position:absolute;left:28rpx;right:28rpx;top:50%;transform:translateY(-50%);height:84rpx;border-radius:26rpx;background:#EAF2FF}
+.wheel {position:relative;margin:0 32rpx;height:100%}
+.indicator::before,.indicator::after {border:0}
+.num {justify-content:center;height:84rpx;line-height:84rpx;font-size:34rpx;font-weight:500;color:#778196}
+.chosen,.colon {font-size:42rpx;color:#1677FF;font-weight:650}
+.colon {position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);pointer-events:none}
+.name-card,.settings {margin-top:24rpx;padding:0 28rpx;background:white;border-radius:28rpx}
+.name-card {height:92rpx;font-size:26rpx;color:#7A7D86}
+.label-input {flex:1;min-width:0;font-size:30rpx;color:#1E222A;font-weight:500}
+.limit {font-size:23rpx;color:#8C909A}
+.settings {padding:28rpx;border-radius:32rpx}
+.section-title {font-size:26rpx;margin-bottom:20rpx;font-weight:600}
+.option,.lead {flex:1;box-sizing:border-box;text-align:center;border:2rpx solid transparent;background:#F0F0F4;border-radius:24rpx}
+.option {font-size:27rpx;line-height:38rpx;font-weight:600;padding:18rpx 0}
+.hint,.start {color:#707888;font-weight:400}
+.hint {font-size:22rpx;line-height:32rpx;margin-top:4rpx}
+.option.on {color:#1677FF;background:#EAF2FF;border-color:#1677FF}
+.early {margin-top:24rpx;border-top:1rpx solid #EEEEF2;padding-top:20rpx;font-weight:500}
+.start {font-size:26rpx;line-height:40rpx;margin-top:2rpx}
+.early-switch {transform:scale(.83);transform-origin:right center}
+.choices {margin-top:16rpx;gap:12rpx}
+.lead {justify-content:center;color:#646D7D;font-size:27rpx;min-height:88rpx;white-space:nowrap}
+.lead.on {color:#1758C9;background:#EAF2FF;border-color:#ADC9FF;font-weight:500}
+.footer {padding:20rpx 40rpx calc(24rpx + env(safe-area-inset-bottom));border-top:1rpx solid #E4E6EB}
+.warning {font-size:25rpx;color:#B33330;line-height:36rpx;margin-bottom:16rpx}
+.actions {gap:20rpx}
+.action {
+  padding:0;margin:0;flex:1;min-width:0;height:96rpx;line-height:94rpx;
+  font-size:32rpx;font-weight:600;border:1rpx solid #DDE2EC;border-radius:28rpx;
+  color:#4B5260;background:#FFF
+}
+.action::after {border:none}
+.remove {flex:.67}
+.save {flex:1.4;color:#FFF;background:#1677FF;border-color:#1677FF}
+.save[disabled] {color:#FFF;background:#A9C7ED;border-color:transparent}
+.custom-shade {align-items:center;z-index:120}
+.custom-dialog {box-sizing:border-box;width:88%;max-width:348px;max-height:92vh;overflow:auto;border-radius:52rpx;padding:40rpx;background:white;text-align:center}
+.custom-start {margin:12rpx 0 24rpx;color:#697589}
+.custom-dialog .actions {margin-top:36rpx}
+@media (max-width:350px) {
+  .body:not(.compact) {height:1156rpx}
+  .choices {flex-wrap:wrap}
+  .lead {flex:1 0 45%}
+}
+@media (prefers-reduced-motion:reduce) {.dialog {animation:none}}

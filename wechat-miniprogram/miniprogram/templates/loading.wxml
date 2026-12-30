@@ -1,0 +1,10 @@
+<template name="pageLoading">
+  <view class="page-wrap" aria-label="正在加载" aria-busy="true">
+    <view class="placeholder-bar" wx:if="{{toolbar}}"></view>
+    <view class="placeholder-card" wx:for="{{[1,2]}}" wx:key="*this">
+      <view class="placeholder-row"><view></view><view></view></view>
+      <view class="placeholder-row"><view></view><view></view></view>
+      <view class="placeholder-row" wx:if="{{form || toolbar}}"><view></view><view></view></view>
+    </view>
+  </view>
+</template>

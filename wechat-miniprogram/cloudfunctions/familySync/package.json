@@ -1,0 +1,9 @@
+{
+  "name": "familySync",
+  "version": "1.0.0",
+  "description": "家庭用药提醒云同步与配置下发云函数（同时支持小程序调用与 Android HTTP 网关调用）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

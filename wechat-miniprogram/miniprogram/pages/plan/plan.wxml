@@ -1,0 +1,45 @@
+<page-meta page-style="{{dragId ? 'overflow:hidden' : ''}}"/>
+<import src="../../templates/loading.wxml"/>
+<view wx:if="{{error}}" class="load-retry" bindtap="loadPlan">{{error}} · 点此重试</view>
+<block wx:elif="{{!ready}}"><template is="pageLoading" data="{{toolbar:true}}"/></block>
+<view class="plan" wx:else>
+  <view class="toolbar">
+    <view class="actions top">
+      <view class="search">
+        <icon type="search" size="17" color="#8D97A8"/>
+        <input value="{{query}}" bindinput="onSearch" placeholder="搜索药品名称或拼音" confirm-type="search"/>
+        <view wx:if="{{query}}" class="clear" bindtap="clearSearch" aria-label="清空搜索">×</view>
+      </view>
+      <button class="add" bindtap="goAddMed" disabled="{{saving}}">添加</button>
+    </view>
+    <view class="tabs">
+      <view class="slider" style="transform:translateX({{filterIndex * 100}}%)"></view>
+      <view wx:for="{{filters}}" wx:key="key" class="tab {{category === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="selectFilter">{{item.label}} {{item.count}}</view>
+    </view>
+  </view>
+  <view class="pending" wx:if="{{syncLabel}}">{{syncLabel}}</view>
+  <view class="blank" wx:if="{{!results.length}}">{{query ? '没有匹配的药品' : '暂无此类药品'}}</view>
+  <view class="medicine {{item.group}} {{dragId === item.id ? 'drag' : dragId && dropIndex === index ? 'drop' : ''}}"
+    wx:for="{{results}}" wx:key="id" style="{{dragId === item.id ? 'transform:translateY(' + dragY + 'px)' : ''}}"
+    data-id="{{item.id}}" bindlongpress="beginDrag" bindtouchmove="moveDrag" bindtouchend="endDrag" bindtouchcancel="cancelDrag">
+    <view class="primary">
+      <view class="summary" bindtap="showDetail" data-id="{{item.id}}">
+        <view class="pack" style="background:{{item.tint}}"><image src="{{item.iconSrc}}" mode="aspectFit"/></view>
+        <view class="body"><view class="title">{{item.name}}</view><view wx:if="{{item.purpose}}" class="sub">{{item.purpose}}</view></view>
+      </view>
+      <view class="toggle {{item.enabled ? 'on' : ''}}" data-id="{{item.id}}" bindtap="onToggleMed" aria-role="switch" aria-label="{{item.enabled ? '停用' : '恢复'}}{{item.name}}"><view></view></view>
+    </view>
+    <view bindtap="showDetail" data-id="{{item.id}}">
+      <view class="line">
+        <text wx:if="{{item.weekly}}">{{item.weekly}}</text>
+        <text wx:if="{{!item.isConditional}}">{{item.times.length ? '每日 ' + item.times.length + ' 次' : '未设置时间'}}</text><text>每次 {{item.dosageText}}</text>
+        <text wx:if="{{!item.enabled || item.isConditional}}" class="tag">{{item.enabled ? '按需服用' : '已停用'}}</text>
+      </view>
+      <view class="times"><text class="tnum" wx:for="{{item.times}}" wx:for-item="slot" wx:key="code">{{slot.time}}　{{slot.label}}</text></view>
+    </view>
+    <view class="actions bottom">
+      <button bindtap="goEditMed" data-id="{{item.id}}" disabled="{{saving}}" aria-label="编辑{{item.name}}"><image mode="aspectFit" src="{{icons.edit}}" aria-hidden="true"/>编辑</button>
+      <button bindtap="remove" data-id="{{item.id}}" disabled="{{saving}}" aria-label="移除{{item.name}}"><image mode="aspectFit" src="{{icons.remove}}" aria-hidden="true"/>移除</button>
+    </view>
+  </view>
+</view>

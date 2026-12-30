@@ -1,0 +1,37 @@
+<view class="history page-wrap" wx:if="{{familyCode}}">
+  <view class="month-bar">
+    <text class="month-title tnum">{{calYear}} 年 {{calMonth}} 月</text>
+    <view class="month-nav-group">
+      <view class="month-nav-btn" data-step="-1" aria-label="上月" bindtap="changeMonth">‹</view>
+      <view class="month-nav-btn" data-step="1" aria-label="下月" bindtap="changeMonth">›</view>
+    </view>
+  </view>
+  <view class="cal-card">
+    <view class="cal-week-row">
+      <text class="cal-week" wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="cal-grid">
+      <view class="cal-cell" wx:for="{{calendarCells}}" wx:key="key" data-iso="{{item.iso}}" bindtap="onSelectDate">
+        <block wx:if="{{!item.empty}}">
+          <view class="cal-day-circle {{item.isSelected ? 'selected' : item.isToday ? 'today' : ''}}">
+            <text class="cal-day-num tnum">{{item.day}}</text>
+          </view>
+          <image class="smile" wx:if="{{item.hasLog || item.partial}}" mode="aspectFit"
+            src="{{item.hasLog ? slotSun : slotSunGray}}" aria-label="{{item.hasLog ? '全天已完成' : '部分服用'}}" />
+        </block>
+      </view>
+    </view>
+    <view class="legend link" wx:if="{{error}}" bindtap="loadData">{{error}} · 点此重试</view>
+    <view class="legend" wx:elif="{{!ready}}" aria-label="正在加载记录"><view class="legend-placeholder"></view></view>
+    <view class="legend" wx:else>
+      <image class="smile" src="{{slotSun}}" mode="aspectFit" aria-hidden="true" /><text class="month-count">本月完成 {{completedCount}} 天</text>
+      <image class="smile" src="{{slotSunGray}}" mode="aspectFit" aria-hidden="true" />部分服用
+    </view>
+  </view>
+  <button
+    class="btn-soft today-return-btn"
+    wx:if="{{selectedDateIso && selectedDateIso !== todayIso}}"
+    data-iso="{{todayIso}}"
+    bindtap="onSelectDate"
+  >回到今天</button>
+</view>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        style="@style/MedicationWidgetStrip"
+        android:layout_gravity="center">
+
+        <TextView
+            android:id="@+id/widget_empty"
+            style="@style/MedicationWidgetText"
+            android:textSize="13.5sp"
+            android:textColor="@color/widget_time"
+            android:text="@string/widget_title" />
+
+        <LinearLayout
+            android:id="@+id/widget_slots"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:baselineAligned="false"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:showDividers="none"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/widget_more"
+            style="@style/MedicationWidgetText"
+            android:layout_marginStart="4dp"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="6dp"
+            android:background="@drawable/widget_more_bg"
+            android:textColor="@color/widget_pending"
+            android:fontFamily="sans-serif-medium"
+            android:textSize="12sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</FrameLayout>

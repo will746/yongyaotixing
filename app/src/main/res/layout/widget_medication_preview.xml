@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/MedicationWidgetStrip">
+
+    <LinearLayout style="@style/MedicationWidgetSlot">
+
+        <ImageView style="@style/MedicationWidgetIcon" android:src="@drawable/ic_slot_sun" />
+
+        <LinearLayout style="@style/MedicationWidgetSlotTextColumn">
+
+            <TextView
+                style="@style/MedicationWidgetText.Time"
+                android:text="@string/widget_preview_morning"
+                android:textColor="@color/widget_time" />
+
+            <TextView style="@style/MedicationWidgetText.Done" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout style="@style/MedicationWidgetSlot">
+
+        <ImageView style="@style/MedicationWidgetIcon" android:src="@drawable/ic_slot_sun" />
+
+        <LinearLayout style="@style/MedicationWidgetSlotTextColumn">
+
+            <TextView
+                style="@style/MedicationWidgetText.Time"
+                android:text="@string/widget_preview_noon"
+                android:textColor="@color/widget_time" />
+
+            <TextView style="@style/MedicationWidgetText.Done" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout style="@style/MedicationWidgetSlot">
+
+        <ImageView
+            style="@style/MedicationWidgetIcon"
+            android:src="@drawable/widget_pill" />
+
+        <LinearLayout style="@style/MedicationWidgetSlotTextColumn">
+
+            <TextView
+                style="@style/MedicationWidgetText.Time"
+                android:text="@string/widget_preview_evening"
+                android:textColor="@color/widget_pending" />
+
+            <TextView style="@style/MedicationWidgetText.Pending" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

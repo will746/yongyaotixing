@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp" android:height="32dp"
+    android:viewportWidth="32" android:viewportHeight="32">
+    <path
+        android:fillColor="@color/widget_smile_bg"
+        android:pathData="M16,1a15,15 0,1 1,0 30a15,15 0,1 1,0 -30Z" />
+    <path
+        android:strokeColor="@color/widget_smile"
+        android:strokeWidth="1.95"
+        android:strokeLineCap="round"
+        android:pathData="M8.8,12.95q1.85,-3.6 3.7,0M19.5,12.95q1.85,-3.6 3.7,0M10.5,17.8c2.35,4.85 8.65,4.85 11,0" />
+</vector>
